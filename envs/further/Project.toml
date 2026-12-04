@@ -28,7 +28,6 @@ Zygote = "e88e6eb3-aa80-5325-afca-941959d7151f"
 MFIIDD = {path = "../.."}
 
 [compat]
-ADTypes = "1"
 ComponentArrays = "0.15"
 DynamicHMC = "3"
 LogDensityProblems = "2"

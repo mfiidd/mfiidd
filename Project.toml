@@ -6,6 +6,7 @@ version = "0.1.0"
 projects = ["docs", "envs/further"]
 
 [deps]
+ADTypes = "47edcb42-4c32-4615-8424-f2b9edc5f35b"
 AdvancedMH = "5b7e9947-ddc0-4b3f-9b55-0d8042f74170"
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
 CodeTracking = "da1fd8a2-8d9e-5ec2-8556-3022fb5608a2"
@@ -32,6 +33,7 @@ SymbolServer = "cf896787-08d5-524d-9de7-132aaa0cb996"
 Turing = "fce5fe82-541a-59a6-adf8-730c64b5f9a0"
 
 [compat]
+ADTypes = "1"
 AdvancedMH = "0.8"
 CSV = "0.10, 1"
 CodeTracking = "3"

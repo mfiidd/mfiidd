@@ -28,7 +28,7 @@ julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
 
 That is everything the taught sessions need.
-The four further-topics sessions resolve against a second environment, and you only need it if you are running them:
+Three of the further-topics sessions resolve against a second environment, and you only need it if you are running them:
 
 ```bash
 julia --project=envs/further -e 'using Pkg; Pkg.instantiate()'
@@ -37,8 +37,8 @@ julia --project=envs/further -e 'using Pkg; Pkg.instantiate()'
 ### The two environments
 
 `Project.toml` holds what the taught sessions use.
-`envs/further/Project.toml` adds what only `julia_ecosystem.qmd`, `neural_posterior_estimation.qmd`, `universal_differential_equations.qmd` and `variational_inference.qmd` use: the Lux and Zygote stack, DynamicHMC with the LogDensityProblems interface, and the Optimization packages.
-Those four sessions select it through `julia: exeflags` in their own front matter.
+`envs/further/Project.toml` adds what only `julia_ecosystem.qmd`, `neural_posterior_estimation.qmd` and `universal_differential_equations.qmd` use: the Lux and Zygote stack, DynamicHMC with the LogDensityProblems interface, and the Optimization packages.
+Those three sessions select it through `julia: exeflags` in their own front matter.
 Quarto passes that to the worker process it starts for the document.
 The path is relative to the session's directory, because the worker starts there.
 
@@ -47,7 +47,7 @@ One manifest means one version of every shared package, so `julia_ecosystem.qmd`
 It also means `Pkg.instantiate()` at the root installs and precompiles the taught closure alone, 423 packages of the 466 in the manifest.
 That saving is the reason the split exists.
 
-In those four sessions `datadir` comes from `MFIIDD`.
+In those three sessions `datadir` comes from `MFIIDD`.
 `DrWatson.datadir`, which the taught sessions use, derives from `Base.active_project()`.
 Under the second environment it points at `envs/further/data`, a directory that does not exist.
 The session then fails on its first data read.

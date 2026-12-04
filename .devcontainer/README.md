@@ -15,7 +15,7 @@ entirely, because that runs when a participant opens their codespace rather
 than when the image is built.
 
 `onCreateCommand` instantiates `envs/further` as well, so a participant who
-opens one of the four further-topics sessions does not pay for its 33 packages
+opens one of the further-topics sessions that uses it does not pay for its 33 packages
 themselves. The prebuild absorbs it either way.
 
 `updateContentCommand` just loads `MFIIDD` once. It is cheap and it fails the
