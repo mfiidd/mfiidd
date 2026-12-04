@@ -207,6 +207,9 @@ Pkg.activate(".")  # Note the dot - this activates the current directory
 Pkg.status()       # Should show course packages, not your global environment
 ```
 
+The four further-topics sessions are the exception.
+They have a second environment of their own, so activate `envs/further` instead when the missing package is one of theirs, such as `Lux`, `Zygote` or `DynamicHMC`.
+
 ## Slow package loading
 
 Julia compiles code on first use.
