@@ -44,7 +44,7 @@ The path is relative to the session's directory, because the worker starts there
 
 Both are workspace members of a single `Manifest.toml`, listed under `[workspace]` in `Project.toml`.
 One manifest means one version of every shared package, so `julia_ecosystem.qmd` and `mcmc.qmd` cannot drift onto different versions of Turing and quietly teach against different code.
-It also means `Pkg.instantiate()` at the root installs and precompiles the taught closure alone, 431 of the 474 packages.
+It also means `Pkg.instantiate()` at the root installs and precompiles the taught closure alone, 423 packages of the 466 in the manifest.
 That saving is the reason the split exists.
 
 A new dependency goes in whichever project needs it, and in both where sessions on both sides use it.

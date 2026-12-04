@@ -8,7 +8,7 @@ cooperate, or who would rather not download a gigabyte in a teaching room.
 
 Instantiating the project downloads around 1 GB and precompiles 774
 dependencies, measured at 28 minutes on the two-core machine declared below
-before the further-topics sessions moved into `envs/further`, which took 43
+before the further-topics sessions moved into `envs/further`, which took 33
 packages out of the main environment and left that figure unmeasured. That work happens in `onCreateCommand`,
 which a **prebuild** runs and captures in the image, so opening a codespace
 takes seconds instead. Moving it to `postCreateCommand` would lose the saving
@@ -16,7 +16,7 @@ entirely, because that runs when a participant opens their codespace rather
 than when the image is built.
 
 `onCreateCommand` instantiates `envs/further` as well, so a participant who
-opens one of the four further-topics sessions does not pay for its packages
+opens one of the four further-topics sessions does not pay for its 33 packages
 themselves. The prebuild absorbs it either way.
 
 `updateContentCommand` just loads `MFIIDD` once. It is cheap and it fails the
