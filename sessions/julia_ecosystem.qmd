@@ -36,6 +36,17 @@ In this session you will:
 
 # Setup
 
+These sessions draw on packages that the taught sessions do not use.
+They resolve against a second environment, `envs/further`.
+Rendering picks it up from this document's front matter.
+To run the cells interactively, activate it first, from the repository root:
+
+```julia
+using Pkg
+Pkg.activate("envs/further")
+Pkg.instantiate()  ## only needed the first time
+```
+
 ```{julia}
 #| echo: false
 #| include: false
