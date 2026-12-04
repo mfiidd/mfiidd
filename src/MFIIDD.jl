@@ -62,6 +62,22 @@ function source_for(f::Function)
     return join(chunks, "\n\n")
 end
 
+"""
+    datadir(args...) -> String
+
+Path to the course's `data/` directory, joined with `args`.
+
+`DrWatson.datadir` derives from `Base.active_project()`, which the
+further-topics sessions change by resolving against `envs/further`, so those
+sessions take this one instead. Deliberately not exported: the taught sessions
+bring `DrWatson.datadir` into scope under the same name.
+"""
+function datadir(args...)
+    base = pkgdir(@__MODULE__)
+    base === nothing && error("MFIIDD package directory not found")
+    return joinpath(base, "data", args...)
+end
+
 @compile_workload begin
     sir_df = simulate_sir(
         Dict(:R_0 => 2.0, :D_inf => 4.0),

@@ -131,6 +131,9 @@ Pkg.instantiate()
 
 `Pkg.activate(".")` tells Julia to use the course's own set of packages rather than your global installation — think of it as a self-contained library that ensures everyone has the same package versions.
 `Pkg.instantiate()` then reads `Project.toml` and `Manifest.toml` to download and install those exact versions.
+That covers every taught session.
+Three of the further-topics sessions need `Pkg.activate("envs/further")` and one more `Pkg.instantiate()`.
+That can wait until you reach them.
 
 ::: {.callout-warning}
 ## Expect a long wait on first run
@@ -202,6 +205,15 @@ Make sure you've activated the project environment:
 using Pkg
 Pkg.activate(".")  # Note the dot - this activates the current directory
 Pkg.status()       # Should show course packages, not your global environment
+```
+
+Three of the further-topics sessions are the exception.
+They have a second environment of their own, so when the missing package is one of theirs, such as `Lux`, `Zygote` or `DynamicHMC`, activate and install that one instead:
+
+```julia
+using Pkg
+Pkg.activate("envs/further")
+Pkg.instantiate()
 ```
 
 ## Slow package loading
@@ -297,6 +309,7 @@ reading the sessions on the website rather than running them from a local copy.
 
 The Julia extension for VS Code activates the course's project environment automatically when you start a REPL from the workspace, which `.vscode/settings.json` in the repository pins for you.
 If you ever see `ERROR: ArgumentError: Package X not found in current path`, the REPL is in Julia's default environment instead: run `using Pkg; Pkg.activate(".")` and check with `Base.active_project()`, which should end in `mfiidd/Project.toml`.
+Three of the further-topics sessions are the exception, because they use a second environment: for those, activate `envs/further` instead, as their own Setup sections say.
 If you use another editor, start Julia from the repository root with `julia --project=.` (or `julia --project=@.` from any subdirectory) so it picks up the course packages.
 :::
 

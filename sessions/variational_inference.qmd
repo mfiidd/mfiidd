@@ -56,7 +56,7 @@ using ADTypes: AutoForwardDiff
 using FlexiChains ## chain objects and diagnostics
 using Random
 using LinearAlgebra
-using DrWatson
+using DrWatson ## for datadir()
 using Statistics: mean, std, cor
 using MFIIDD ## the course package, which holds the SIR implementation
 

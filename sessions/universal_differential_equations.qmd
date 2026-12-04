@@ -3,6 +3,8 @@ title: "Universal differential equations"
 subtitle: "Combining mechanistic models with machine learning"
 format: html
 engine: julia
+julia:
+  exeflags: ["--project=../envs/further"]
 order: 13
 ---
 
@@ -67,6 +69,17 @@ By the end of this session, you will:
 
 # Setup
 
+This session draws on packages that the taught sessions do not use.
+It resolves against a second environment, `envs/further`.
+Rendering picks it up from this document's front matter.
+To run the cells interactively, activate it first, from the repository root:
+
+```julia
+using Pkg
+Pkg.activate("envs/further")
+Pkg.instantiate()  ## only needed the first time
+```
+
 ```{julia}
 #| echo: false
 #| include: false
@@ -82,7 +95,7 @@ using CSV
 using Plots
 using Random
 using LinearAlgebra
-using DrWatson
+using MFIIDD: datadir ## the course's data/ directory, whichever project is active
 using Lux  # Modern neural network framework (https://lux.csail.mit.edu/)
 using ComponentArrays
 using Optimization
