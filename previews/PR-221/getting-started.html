@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fae47caf9e852e6e4b6ee8ceec8e0f71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-c798bc426d399e8b83e89348c6e2c3de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-fae47caf9e852e6e4b6ee8ceec8e0f71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-435f840b67572b53314557c30401f15e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-74762230d670bbbe74d9d3ac94da666a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-435f840b67572b53314557c30401f15e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -600,7 +600,7 @@ Tip
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Pkg</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Pkg</span>.<span class="fu">activate</span>(<span class="st">"."</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">Pkg</span>.<span class="fu">instantiate</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>Pkg.activate(".")</code> tells Julia to use the course’s own set of packages rather than your global installation — think of it as a self-contained library that ensures everyone has the same package versions. <code>Pkg.instantiate()</code> then reads <code>Project.toml</code> and <code>Manifest.toml</code> to download and install those exact versions. That covers every taught session. The four further-topics sessions need <code>Pkg.activate("envs/further")</code> and one more <code>Pkg.instantiate()</code>. That can wait until you reach them.</p>
+<p><code>Pkg.activate(".")</code> tells Julia to use the course’s own set of packages rather than your global installation — think of it as a self-contained library that ensures everyone has the same package versions. <code>Pkg.instantiate()</code> then reads <code>Project.toml</code> and <code>Manifest.toml</code> to download and install those exact versions. That covers every taught session. Three of the further-topics sessions need <code>Pkg.activate("envs/further")</code> and one more <code>Pkg.instantiate()</code>. That can wait until you reach them.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -668,7 +668,7 @@ Precompiling project...
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Pkg</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Pkg</span>.<span class="fu">activate</span>(<span class="st">"."</span>)  <span class="co"># Note the dot - this activates the current directory</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">Pkg</span>.<span class="fu">status</span>()       <span class="co"># Should show course packages, not your global environment</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The four further-topics sessions are the exception. They have a second environment of their own, so when the missing package is one of theirs, such as <code>Lux</code>, <code>Zygote</code> or <code>DynamicHMC</code>, activate and install that one instead:</p>
+<p>Three of the further-topics sessions are the exception. They have a second environment of their own, so when the missing package is one of theirs, such as <code>Lux</code>, <code>Zygote</code> or <code>DynamicHMC</code>, activate and install that one instead:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Pkg</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Pkg</span>.<span class="fu">activate</span>(<span class="st">"envs/further"</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">Pkg</span>.<span class="fu">instantiate</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -745,7 +745,7 @@ Precompiling project...
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The Julia extension for VS Code activates the course’s project environment automatically when you start a REPL from the workspace, which <code>.vscode/settings.json</code> in the repository pins for you. If you ever see <code>ERROR: ArgumentError: Package X not found in current path</code>, the REPL is in Julia’s default environment instead: run <code>using Pkg; Pkg.activate(".")</code> and check with <code>Base.active_project()</code>, which should end in <code>mfiidd/Project.toml</code>. The four further-topics sessions are the exception, because they use a second environment: for those, activate <code>envs/further</code> instead, as their own Setup sections say. If you use another editor, start Julia from the repository root with <code>julia --project=.</code> (or <code>julia --project=@.</code> from any subdirectory) so it picks up the course packages.</p>
+<p>The Julia extension for VS Code activates the course’s project environment automatically when you start a REPL from the workspace, which <code>.vscode/settings.json</code> in the repository pins for you. If you ever see <code>ERROR: ArgumentError: Package X not found in current path</code>, the REPL is in Julia’s default environment instead: run <code>using Pkg; Pkg.activate(".")</code> and check with <code>Base.active_project()</code>, which should end in <code>mfiidd/Project.toml</code>. Three of the further-topics sessions are the exception, because they use a second environment: for those, activate <code>envs/further</code> instead, as their own Setup sections say. If you use another editor, start Julia from the repository root with <code>julia --project=.</code> (or <code>julia --project=@.</code> from any subdirectory) so it picks up the course packages.</p>
 </div>
 </div>
 </div>
