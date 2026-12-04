@@ -60,8 +60,8 @@ The neural network replaces the *sampler*, not the model.
 
 # Setup
 
-These sessions draw on packages that the taught sessions do not use.
-They resolve against a second environment, `envs/further`.
+This session draws on packages that the taught sessions do not use.
+It resolves against a second environment, `envs/further`.
 Rendering picks it up from this document's front matter.
 To run the cells interactively, activate it first, from the repository root:
 
