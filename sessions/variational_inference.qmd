@@ -3,6 +3,8 @@ title: "Variational inference"
 subtitle: "Fast approximate Bayesian inference for real-time applications"
 format: html
 engine: julia
+julia:
+  exeflags: ["--project=../envs/further"]
 order: 11
 ---
 

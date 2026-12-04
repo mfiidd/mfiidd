@@ -3,6 +3,8 @@ title: "Beyond Turing"
 subtitle: "The wider Julia ecosystem"
 format: html
 engine: julia
+julia:
+  exeflags: ["--project=../envs/further"]
 order: 14
 ---
 

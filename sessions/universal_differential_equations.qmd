@@ -3,6 +3,8 @@ title: "Universal differential equations"
 subtitle: "Combining mechanistic models with machine learning"
 format: html
 engine: julia
+julia:
+  exeflags: ["--project=../envs/further"]
 order: 13
 ---
 

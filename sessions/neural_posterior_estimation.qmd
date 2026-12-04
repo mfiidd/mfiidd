@@ -3,6 +3,8 @@ title: "Neural posterior estimation"
 subtitle: "Amortised Bayesian inference for mechanistic models"
 format: html
 engine: julia
+julia:
+  exeflags: ["--project=../envs/further"]
 order: 12
 ---
 

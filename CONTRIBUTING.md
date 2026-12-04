@@ -27,6 +27,30 @@ Course materials for "Model fitting and inference for infectious disease dynamic
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
 
+That is everything the taught sessions need.
+The four further-topics sessions resolve against a second environment, and you only need it if you are running them:
+
+```bash
+julia --project=envs/further -e 'using Pkg; Pkg.instantiate()'
+```
+
+### The two environments
+
+`Project.toml` holds what the taught sessions use.
+`envs/further/Project.toml` adds what only `julia_ecosystem.qmd`, `neural_posterior_estimation.qmd`, `universal_differential_equations.qmd` and `variational_inference.qmd` use: the Lux and Zygote stack, DynamicHMC with the LogDensityProblems interface, and the Optimization packages.
+Those four sessions select it through `julia: exeflags` in their own front matter.
+Quarto passes that to the worker process it starts for the document.
+The path is relative to the session's directory, because the worker starts there.
+
+Both are workspace members of a single `Manifest.toml`, listed under `[workspace]` in `Project.toml`.
+One manifest means one version of every shared package, so `julia_ecosystem.qmd` and `mcmc.qmd` cannot drift onto different versions of Turing and quietly teach against different code.
+It also means `Pkg.instantiate()` at the root installs and precompiles the taught closure alone, 431 of the 474 packages.
+That saving is the reason the split exists.
+
+A new dependency goes in whichever project needs it, and in both where sessions on both sides use it.
+After editing either `Project.toml`, run `Pkg.resolve()` from the repository root.
+One resolve updates the shared manifest for both.
+
 ### Render the site locally
 
 ```bash
