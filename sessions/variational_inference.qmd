@@ -3,6 +3,8 @@ title: "Variational inference"
 subtitle: "Fast approximate Bayesian inference for real-time applications"
 format: html
 engine: julia
+julia:
+  exeflags: ["--project=../envs/further"]
 order: 11
 ---
 
@@ -37,6 +39,17 @@ By the end of this session, you will be able to:
 
 # Setup
 
+This session draws on packages that the taught sessions do not use.
+It resolves against a second environment, `envs/further`.
+Rendering picks it up from this document's front matter.
+To run the cells interactively, activate it first, from the repository root:
+
+```julia
+using Pkg
+Pkg.activate("envs/further")
+Pkg.instantiate()  ## only needed the first time
+```
+
 ```{julia}
 #| echo: false
 #| include: false
@@ -56,7 +69,7 @@ using ADTypes: AutoForwardDiff
 using FlexiChains ## chain objects and diagnostics
 using Random
 using LinearAlgebra
-using DrWatson
+using MFIIDD: datadir ## the course's data/ directory, whichever project is active
 using Statistics: mean, std, cor
 using MFIIDD ## the course package, which holds the SIR implementation
 
