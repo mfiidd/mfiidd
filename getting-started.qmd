@@ -208,7 +208,13 @@ Pkg.status()       # Should show course packages, not your global environment
 ```
 
 The four further-topics sessions are the exception.
-They have a second environment of their own, so activate `envs/further` instead when the missing package is one of theirs, such as `Lux`, `Zygote` or `DynamicHMC`.
+They have a second environment of their own, so when the missing package is one of theirs, such as `Lux`, `Zygote` or `DynamicHMC`, activate and install that one instead:
+
+```julia
+using Pkg
+Pkg.activate("envs/further")
+Pkg.instantiate()
+```
 
 ## Slow package loading
 
