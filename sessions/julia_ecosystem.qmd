@@ -3,8 +3,6 @@ title: "Beyond Turing"
 subtitle: "The wider Julia ecosystem"
 format: html
 engine: julia
-julia:
-  exeflags: ["--project=../envs/further"]
 order: 14
 ---
 
@@ -35,17 +33,6 @@ In this session you will:
 5. Know what else is available for handling and checking results
 
 # Setup
-
-This session draws on packages that the taught sessions do not use.
-It resolves against a second environment, `envs/further`.
-Rendering picks it up from this document's front matter.
-To run the cells interactively, activate it first, from the repository root:
-
-```julia
-using Pkg
-Pkg.activate("envs/further")
-Pkg.instantiate()  ## only needed the first time
-```
 
 ```{julia}
 #| echo: false
