@@ -16,7 +16,6 @@ using Turing
 using FlexiChains
 using FlexiChains: Extra, Parameter
 using CSV
-using DrWatson
 using StatsBase
 using AdvancedMH
 using ForwardDiff

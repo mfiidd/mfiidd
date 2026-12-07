@@ -36,23 +36,23 @@ julia --project=envs/further -e 'using Pkg; Pkg.instantiate()'
 
 ### The two environments
 
-`Project.toml` holds what the taught sessions use.
-`envs/further/Project.toml` adds what only `julia_ecosystem.qmd`, `neural_posterior_estimation.qmd` and `universal_differential_equations.qmd` use: the Lux and Zygote stack, DynamicHMC with the LogDensityProblems interface, and the Optimization packages.
+`Project.toml` lists the packages the taught sessions use.
+`envs/further/Project.toml` adds the packages only `julia_ecosystem.qmd`, `neural_posterior_estimation.qmd` and `universal_differential_equations.qmd` use: the Lux and Zygote stack, DynamicHMC with the LogDensityProblems interface, and the Optimization packages.
 Those three sessions select it through `julia: exeflags` in their own front matter.
 Quarto passes that to the worker process it starts for the document.
-The path is relative to the session's directory, because the worker starts there.
+The path is relative to the session directory, because the worker starts there.
 
 Both are workspace members of a single `Manifest.toml`, listed under `[workspace]` in `Project.toml`.
-One manifest means one version of every shared package, so `julia_ecosystem.qmd` and `mcmc.qmd` cannot drift onto different versions of Turing and quietly teach against different code.
-It also means `Pkg.instantiate()` at the root installs and precompiles the taught closure alone, 423 packages of the 466 in the manifest.
-That saving is the reason the split exists.
+One manifest means one version of every shared package.
+Without it, `julia_ecosystem.qmd` and `mcmc.qmd` could drift onto different versions of Turing and teach against different code.
+It also means `Pkg.instantiate()` at the root installs and precompiles the taught closure alone, 421 packages of the 464 in the manifest.
+The split exists for that saving.
 
-In those three sessions `datadir` comes from `MFIIDD`.
-`DrWatson.datadir`, which the taught sessions use, derives from `Base.active_project()`.
-Under the second environment it points at `envs/further/data`, a directory that does not exist.
-The session then fails on its first data read.
-`MFIIDD.datadir` builds the path from `pkgdir`, which gives the same answer whichever project is active.
-Any new session that resolves against a second environment needs the same import.
+`datadir` comes from `MFIIDD` and builds the path from `pkgdir`.
+The path is the same whichever project is active.
+`DrWatson.datadir` derives its path from `Base.active_project()`.
+Under the second environment that path is `envs/further/data`, a directory the repository does not have.
+The session fails on its first data read.
 
 A new dependency goes in whichever project needs it, and in both where sessions on both sides use it.
 After editing either `Project.toml`, run `Pkg.resolve()` from the repository root.

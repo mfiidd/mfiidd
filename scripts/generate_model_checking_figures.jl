@@ -19,7 +19,7 @@ using DataFrames
 using DifferentialEquations
 using Distributions
 using FlexiChains: @varname  ## refer to a model variable by name
-using DrWatson
+using MFIIDD: datadir ## the course's data/ directory
 using Plots
 using Random
 using StatsBase

@@ -95,7 +95,7 @@ using CSV
 using Plots
 using Random
 using LinearAlgebra
-using MFIIDD: datadir ## the course's data/ directory, whichever project is active
+using MFIIDD: datadir ## the course's data/ directory
 using Lux  # Modern neural network framework (https://lux.csail.mit.edu/)
 using ComponentArrays
 using Optimization

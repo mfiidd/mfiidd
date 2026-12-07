@@ -78,7 +78,6 @@ using Distributions, LinearAlgebra, Random, Statistics
 using CSV, DataFrames, Plots, StatsPlots
 using Lux, Zygote, Optimisers
 using MFIIDD
-using MFIIDD: datadir ## the course's data/ directory, whichever project is active
 
 flu_tdc = CSV.read(datadir("flu_tdc_1971.csv"), DataFrame)
 const YOBS = Vector{Float64}(flu_tdc.obs)

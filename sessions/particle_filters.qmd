@@ -73,7 +73,6 @@ using CSV ## for CSV file reading
 using StatsBase ## for statistical functions
 using SSMProblems ## for state-space model interface
 using GeneralisedFilters ## for particle filtering
-using DrWatson
 ```
 
 ## Load the course package

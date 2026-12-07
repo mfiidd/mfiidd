@@ -18,7 +18,6 @@
 using CSV
 using DataFrames
 using Distributions
-using DrWatson
 using FlexiChains: @varname  ## refer to a model variable by name
 using MFIIDD ## the course package, which holds the SEIT4L implementation
 using Plots

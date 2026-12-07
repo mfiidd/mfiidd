@@ -27,6 +27,7 @@ export run_particle_filter, filtered_incidence
 export SEITLDynamics, SEITLInitial, PoissonObservation
 export ThreadedBF, BlockedDynamics
 export source_for
+export datadir
 
 """
     source_for(file::AbstractString) -> String
@@ -67,10 +68,8 @@ end
 
 Path to the course's `data/` directory, joined with `args`.
 
-`DrWatson.datadir` derives from `Base.active_project()`, which the
-further-topics sessions change by resolving against `envs/further`, so those
-sessions take this one instead. Deliberately not exported: the taught sessions
-bring `DrWatson.datadir` into scope under the same name.
+Built from `pkgdir`. The path is the same from any working directory and under
+any active project, including `envs/further`.
 """
 function datadir(args...)
     base = pkgdir(@__MODULE__)

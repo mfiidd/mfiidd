@@ -68,8 +68,7 @@ using CSV ## for reading data
 using Random ## for random numbers
 using Plots ## for plots
 using StatsPlots ## for statistical plots
-using MFIIDD: datadir ## the course's data/ directory, whichever project is active
-using MFIIDD ## the course package, which holds the SIR implementation
+using MFIIDD ## the course package: datadir() and the SIR implementation
 ```
 
 # The log-density is all you need

@@ -59,7 +59,6 @@ using StatsPlots
 using Turing
 using Random
 using LinearAlgebra
-using DrWatson
 using StatsBase  # For Weights in ABC-SMC
 using FlexiChains ## for ess, used by the ABC-MCMC diagnostics
 using MFIIDD ## the course package, which holds the SEIT4L implementation

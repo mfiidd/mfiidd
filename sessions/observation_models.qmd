@@ -58,7 +58,6 @@ using FlexiChains ## chain objects and diagnostics
 using FlexiChains: @varname ## refer to a model variable by name
 using Random
 using LinearAlgebra
-using DrWatson
 using StatsBase  # For Weights in ABC-SMC
 using MFIIDD ## the course package, which holds the SEIT4L implementation
 ```
