@@ -81,11 +81,11 @@ jobs:
           key: >-
             freeze-${{ runner.os }}-${{ hashFiles(
               'src/**', 'Project.toml', 'Manifest.toml',
-              'data/**', '_quarto.yml') }}-${{ github.sha }}
+              'data/**', '_quarto.yml', 'envs/*/Project.toml', 'envs/*/Manifest.toml') }}-${{ github.sha }}
           restore-keys: >-
             freeze-${{ runner.os }}-${{ hashFiles(
               'src/**', 'Project.toml', 'Manifest.toml',
-              'data/**', '_quarto.yml') }}-
+              'data/**', '_quarto.yml', 'envs/*/Project.toml', 'envs/*/Manifest.toml') }}-
 
       - name: Render site
         run: quarto render
