@@ -31,9 +31,7 @@ jobs:
         # them now, so that default matches nothing, the list of titles to skip
         # comes back empty, and every weekly run opens a second pull request for
         # every bump still waiting. Naming the app restores the skip. The email
-        # is left at its default, which this does not depend on. The default
-        # subdirs is the root project alone, so the bounds in envs/further are
-        # listed explicitly.
+        # is left at its default, which this does not depend on.
         run: |
           julia -e '
               using CompatHelper
