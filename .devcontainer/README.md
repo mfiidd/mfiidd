@@ -6,12 +6,17 @@ cooperate, or who would rather not download a gigabyte in a teaching room.
 
 ## Why the commands sit where they do
 
-Instantiating the project downloads around 1 GB and precompiles 774
-dependencies, measured at 28 minutes on the two-core machine declared below. That work happens in `onCreateCommand`,
+Instantiating the project downloads around 1 GB and precompiles the course
+environment, which takes some tens of minutes on the two-core machine declared
+below. That work happens in `onCreateCommand`,
 which a **prebuild** runs and captures in the image, so opening a codespace
 takes seconds instead. Moving it to `postCreateCommand` would lose the saving
 entirely, because that runs when a participant opens their codespace rather
 than when the image is built.
+
+`onCreateCommand` instantiates `envs/further` as well, so a participant who
+opens one of the further-topics sessions that uses it does not pay for its 32 packages
+themselves. The prebuild absorbs it either way.
 
 `updateContentCommand` just loads `MFIIDD` once. It is cheap and it fails the
 prebuild loudly if the image is broken, rather than leaving someone to discover
@@ -26,11 +31,14 @@ image is stored and storage is billed.
 Enable or change it under **Settings → Codespaces → Set up prebuild**, on `main`,
 triggered by configuration change. The first build took 72 minutes.
 
-Verified inside a codespace: `~/.julia/compiled/v1.12` held 777 entries, and
-`using MFIIDD, Turing` in a fresh process took 14.7 seconds with no
-precompilation, against 28 minutes without a prebuild.
+Verified inside a codespace, against the manifest of September 2026: 774 precompile
+units in 28 minutes without a prebuild, `~/.julia/compiled/v1.12` holding 777
+entries afterwards, and `using MFIIDD, Turing` in a fresh process taking 14.7
+seconds with the prebuild in place. The taught environment is 577 units today.
+Treat the 28 minutes as an upper bound until someone measures it again in a
+codespace.
 
-Two cases still pay the full 28 minutes, so it is worth knowing they exist: a
+Two cases still pay the full precompilation, so it is worth knowing they exist: a
 codespace opened on a branch rather than `main`, and one opened after
 `Project.toml`, `Manifest.toml` or this directory changed but before the rebuild
 finishes. Neither fails; they are just slow.

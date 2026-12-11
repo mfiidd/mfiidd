@@ -3,6 +3,8 @@ title: "Neural posterior estimation"
 subtitle: "Amortised Bayesian inference for mechanistic models"
 format: html
 engine: julia
+julia:
+  exeflags: ["--project=../envs/further"]
 order: 12
 ---
 
@@ -58,11 +60,22 @@ The neural network replaces the *sampler*, not the model.
 
 # Setup
 
-We build the flow with [Lux.jl](https://lux.csail.mit.edu/), the neural network library the [universal differential equations session](universal_differential_equations.qmd) also uses, so this session needs nothing beyond the course environment.
+This session draws on packages that the taught sessions do not use.
+It resolves against a second environment, `envs/further`.
+Rendering picks it up from this document's front matter.
+To run the cells interactively, activate it first, from the repository root:
+
+```julia
+using Pkg
+Pkg.activate("envs/further")
+Pkg.instantiate()  ## only needed the first time
+```
+
+We build the flow with [Lux.jl](https://lux.csail.mit.edu/), the neural network library the [universal differential equations session](universal_differential_equations.qmd) also uses.
 
 ```{julia}
 using Distributions, LinearAlgebra, Random, Statistics
-using CSV, DataFrames, DrWatson, Plots, StatsPlots
+using CSV, DataFrames, Plots, StatsPlots
 using Lux, Zygote, Optimisers
 using MFIIDD
 

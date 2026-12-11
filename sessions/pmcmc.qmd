@@ -85,7 +85,6 @@ using JLD2 ## for loading pre-computed chains
 using SSMProblems ## for state-space model interface
 using GeneralisedFilters ## for particle filtering
 using ForwardDiff ## for stripping Dual numbers in non-differentiable likelihoods
-using DrWatson
 ```
 
 ## Load the course package

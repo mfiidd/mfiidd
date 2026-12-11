@@ -17,7 +17,6 @@
 using CSV
 using DataFrames
 using Distributions
-using DrWatson
 using MFIIDD
 using Plots
 using Printf

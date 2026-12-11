@@ -97,8 +97,7 @@ using Plots ## for plots
 using StatsPlots ## for statistical plots
 using Turing ## for probabilistic programming and MCMC
 using CSV ## for CSV file reading
-using DrWatson ## for datadir()
-using MFIIDD ## the course package, which holds the SEITL implementations
+using MFIIDD ## the course package: datadir() and the SEITL implementations
 ```
 
 ## Initialisation

@@ -3,6 +3,8 @@ title: "Beyond Turing"
 subtitle: "The wider Julia ecosystem"
 format: html
 engine: julia
+julia:
+  exeflags: ["--project=../envs/further"]
 order: 14
 ---
 
@@ -34,6 +36,17 @@ In this session you will:
 
 # Setup
 
+This session draws on packages that the taught sessions do not use.
+It resolves against a second environment, `envs/further`.
+Rendering picks it up from this document's front matter.
+To run the cells interactively, activate it first, from the repository root:
+
+```julia
+using Pkg
+Pkg.activate("envs/further")
+Pkg.instantiate()  ## only needed the first time
+```
+
 ```{julia}
 #| echo: false
 #| include: false
@@ -55,8 +68,7 @@ using CSV ## for reading data
 using Random ## for random numbers
 using Plots ## for plots
 using StatsPlots ## for statistical plots
-using DrWatson ## for datadir()
-using MFIIDD ## the course package, which holds the SIR implementation
+using MFIIDD ## the course package: datadir() and the SIR implementation
 ```
 
 # The log-density is all you need

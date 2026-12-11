@@ -58,7 +58,7 @@ using StatsPlots
 using Turing
 using FlexiChains: @varname ## refer to a model variable by name
 using CSV
-using DrWatson
+using MFIIDD: datadir ## the course's data/ directory
 using StatsBase
 ```
 

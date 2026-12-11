@@ -27,6 +27,7 @@ export run_particle_filter, filtered_incidence
 export SEITLDynamics, SEITLInitial, PoissonObservation
 export ThreadedBF, BlockedDynamics
 export source_for
+export datadir
 
 """
     source_for(file::AbstractString) -> String
@@ -60,6 +61,20 @@ function source_for(f::Function)
         src in chunks || push!(chunks, src)
     end
     return join(chunks, "\n\n")
+end
+
+"""
+    datadir(args...) -> String
+
+Path to the course's `data/` directory, joined with `args`.
+
+Built from `pkgdir`. The path is the same from any working directory and under
+any active project, including `envs/further`.
+"""
+function datadir(args...)
+    base = pkgdir(@__MODULE__)
+    base === nothing && error("MFIIDD package directory not found")
+    return joinpath(base, "data", args...)
 end
 
 @compile_workload begin

@@ -55,7 +55,7 @@ using DataFrames ## for data frames
 using CSV ## for CSV file reading
 using Plots ## for plots
 using StatsPlots ## for statistical plots
-using DrWatson
+using MFIIDD: datadir ## the course's data/ directory
 ```
 
 ::: {.callout-note collapse="true"}
@@ -67,6 +67,9 @@ using DrWatson
 library(deSolve)
 library(ggplot2)
 ```
+
+`using MFIIDD: datadir` in the setup block above brings in that one name.
+R has no equivalent: `library()` always attaches everything a package exports.
 :::
 
 ## Initialisation
@@ -583,7 +586,9 @@ first(epi1, 5)
 
 ::: {.callout-tip collapse="true"}
 ## What is `datadir()`?
-`datadir()` comes from the [DrWatson.jl](https://juliadynamics.github.io/DrWatson.jl/stable/) package we loaded in the setup. It returns the path to the `data/` folder in the project root, so `datadir("epi1_synthetic.csv")` expands to something like `/path/to/mfiidd/data/epi1_synthetic.csv`. This keeps file paths portable across different machines.
+`datadir()` comes from `MFIIDD`, the course package we loaded in the setup.
+It returns the path to the `data/` folder in the repository: `datadir("epi1_synthetic.csv")` expands to something like `/path/to/mfiidd/data/epi1_synthetic.csv`.
+`MFIIDD` builds that path from its own location on disk.
 :::
 
 We first visualise this data set.
