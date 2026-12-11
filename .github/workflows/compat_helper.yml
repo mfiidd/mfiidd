@@ -37,7 +37,8 @@ jobs:
               using CompatHelper
               CompatHelper.main(
                   ENV,
-                  CompatHelper.GitHubActions(username = "mfiidd-compathelper[bot]"),
+                  CompatHelper.GitHubActions(username = "mfiidd-compathelper[bot]");
+                  subdirs = ["", "envs/further"],
               )'
         env:
           # An app installation token, not secrets.GITHUB_TOKEN. GitHub triggers
