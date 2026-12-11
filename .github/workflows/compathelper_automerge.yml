@@ -63,7 +63,8 @@ jobs:
             *'bump compat for '*', (keep existing compat)'*) widened=yes ;;
             *) widened=no ;;
           esac
-          if [ "$files" != "Project.toml" ]; then
+          # One pull request per project, so each touches exactly one of these.
+          if [ "$files" != "Project.toml" ] && [ "$files" != "envs/further/Project.toml" ]; then
             echo "This touches more than the compat bounds, so a person reviews it."
             echo "auto=no" >> "$GITHUB_OUTPUT"
           elif [ "$widened" != yes ]; then

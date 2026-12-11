@@ -31,13 +31,16 @@ jobs:
         # them now, so that default matches nothing, the list of titles to skip
         # comes back empty, and every weekly run opens a second pull request for
         # every bump still waiting. Naming the app restores the skip. The email
-        # is left at its default, which this does not depend on.
+        # is left at its default, which this does not depend on. The default
+        # subdirs is the root project alone, so the bounds in envs/further are
+        # listed explicitly.
         run: |
           julia -e '
               using CompatHelper
               CompatHelper.main(
                   ENV,
-                  CompatHelper.GitHubActions(username = "mfiidd-compathelper[bot]"),
+                  CompatHelper.GitHubActions(username = "mfiidd-compathelper[bot]");
+                  subdirs = ["", "envs/further"],
               )'
         env:
           # An app installation token, not secrets.GITHUB_TOKEN. GitHub triggers
