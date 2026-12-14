@@ -25,8 +25,8 @@ TransformedLogDensities = "f9bc47f6-f3f8-4f3b-ab21-f8bc73906f26"
 Turing = "fce5fe82-541a-59a6-adf8-730c64b5f9a0"
 Zygote = "e88e6eb3-aa80-5325-afca-941959d7151f"
 
-[sources]
-MFIIDD = {path = "../.."}
+[sources.MFIIDD]
+path = "../.."
 
 [compat]
 AdvancedHMC = "0.8"
@@ -38,6 +38,7 @@ Lux = "1"
 Optimisers = "0.4"
 Optimization = "5"
 OptimizationOptimisers = "0.3"
+Plots = "1"
 TransformVariables = "0.8"
 TransformedLogDensities = "1"
 Zygote = "0.7"
