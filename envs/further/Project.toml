@@ -25,11 +25,12 @@ TransformedLogDensities = "f9bc47f6-f3f8-4f3b-ab21-f8bc73906f26"
 Turing = "fce5fe82-541a-59a6-adf8-730c64b5f9a0"
 Zygote = "e88e6eb3-aa80-5325-afca-941959d7151f"
 
-[sources]
-MFIIDD = {path = "../.."}
+[sources.MFIIDD]
+path = "../.."
 
 [compat]
 AdvancedHMC = "0.8"
+AdvancedMH = "0.8"
 ComponentArrays = "0.15"
 DynamicHMC = "3"
 LogDensityProblems = "2"
